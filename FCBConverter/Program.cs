@@ -154,7 +154,7 @@ namespace FCBConverter
             using var processModule = Process.GetCurrentProcess().MainModule;
             m_Path = Path.GetDirectoryName(processModule?.FileName);
 
-            Console.Title = "FCBConverter";
+            try { Console.Title = "FCBConverter"; } catch { }
 
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine("*******************************************************************************************");
@@ -503,7 +503,7 @@ namespace FCBConverter
 
             string file = args[0];
 
-            Console.Title = "FCBConverter - " + file;
+            try { Console.Title = "FCBConverter - " + file; } catch { }
 
             bool bKeep = false;
 
@@ -733,7 +733,7 @@ namespace FCBConverter
                 isFC2 = true;
             }
 
-            Console.Title = "FCBConverter - " + file;
+            try { Console.Title = "FCBConverter - " + file; } catch { }
 
             if (file.EndsWith("entitylibrarynamestoresid.fcb"))
                 isEntLibNamesStores = true;
@@ -850,7 +850,7 @@ namespace FCBConverter
 
         static void Proccessing(string file, string outputFile)
         {
-            Console.Title = "FCBConverter - " + file;
+            try { Console.Title = "FCBConverter - " + file; } catch { }
 
             if (file.Contains("worldsector"))
             {
